@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassTap by VibeTech</title>
+<meta name="claude:search" content="Landing page for ClassTap, an RFID-based classroom attendance system where students tap their ID cards to be marked present. Visitors can try an interactive tap demo, read features and benefits, estimate monthly and hardware costs with a calculator, and request a demo or pilot. Light, neutral product website with a calm blue accent, like an edtech SaaS homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;112,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fdfcfa,#15171b);--ink:light-dark(#22252b,#eceef2);--mute:light-dark(#5f6168,#a8acb4);
+--red:light-dark(#2f5fb3,#6d97e0);--red2:light-dark(#2f5fb3,#8fb0ea);--org:#e3a43f;--soft:light-dark(#f3f1ec,#1d2025);--tint:light-dark(#edf2f9,#1a2130);
+--card:light-dark(#ffffff,#22252b);--line:light-dark(#e3e0d9,#30343c);--ok:light-dark(#23804a,#5cc98a);--okbg:light-dark(#e4f3ea,#16301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Archivo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.p{background:var(--red);color:light-dark(#fff,#111)}
+.btn.p:hover{filter:brightness(.9)}
+.btn.s{border-color:currentColor;background:transparent;color:inherit}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:112%;font-size:20px;text-decoration:none}
+.logo small{font-weight:400;font-stretch:100%;font-size:13px;color:var(--mute)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;font-weight:600}
+nav ul a:hover{color:var(--red2)}
+nav .btn{min-height:44px;padding:0 18px}
+@media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--soft);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero .copy{padding-bottom:clamp(40px,6vw,88px);align-self:center}
+.hero .tag{display:inline-block;background:var(--tint);color:var(--red2);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.hero p.lede{margin:18px 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px;font-size:15px;color:var(--mute)}
+.facts b{color:var(--ink)}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:0}}
+
+/* app mock */
+.app{background:var(--card);color:var(--ink);border-radius:18px 18px 0 0;box-shadow:0 -6px 40px rgba(30,40,60,.12);border:1px solid var(--line);border-bottom:0;overflow:hidden;display:grid;grid-template-columns:64px minmax(0,1fr)}
+.side{background:light-dark(#eef1f6,#1a1d22);display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0}
+.side i{display:block;width:30px;height:30px;border-radius:8px;background:var(--line)}
+.side i.on{background:var(--red)}
+.main{padding:18px clamp(14px,2vw,22px) 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.top h3{font-size:19px;margin:0}
+.top span{font-size:13px;color:var(--mute)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ok)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:14px;margin:14px 0;padding:14px;background:var(--soft);border-radius:14px}
+.cards{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.cards p{width:100%;font-size:13px;color:var(--mute);margin:0 0 2px}
+.idc{width:74px;min-height:96px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:0 0 6px;cursor:pointer;font:600 13px/1.2 Archivo,sans-serif;display:flex;flex-direction:column;align-items:center;gap:5px;overflow:hidden;transition:transform .25s,opacity .25s}
+.idc::before{content:"";display:block;width:100%;height:14px;background:var(--red)}
+.idc .ph{width:30px;height:30px;border-radius:50%;background:linear-gradient(#e7c3a8 0 45%,#5a6b8c 46%)}
+.idc:hover{transform:translateY(-3px)}
+.idc[disabled]{opacity:.35;cursor:default;transform:none}
+.dev{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:13px;color:var(--mute)}
+.dev svg{width:110px;height:auto}
+.dev .led{transition:fill .2s}
+.dev.hit .led{fill:#2ecc71}
+.dev.hit .wave{opacity:1}
+.wave{opacity:.25;transition:opacity .2s}
+.stat{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-bottom:8px}
+.stat b{font-size:18px}
+.roster{width:100%;border-collapse:collapse;font-size:14px}
+.roster td{padding:8px 4px;border-top:1px solid var(--line)}
+.roster td:last-child{text-align:right;color:var(--mute);font-size:13px;white-space:nowrap}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.flash{animation:fl 1s}
+@keyframes fl{from{background:#fff3c4}to{background:transparent}}
+.demo-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0 18px}
+.demo-row button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+.demo-row small{color:var(--mute);font-size:13px}
+@media(max-width:520px){.reader{grid-template-columns:minmax(0,1fr)}.dev{flex-direction:row}.dev svg{width:80px}.app{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* problem */
+.prob .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.big{font-stretch:112%;font-weight:800;font-size:clamp(64px,11vw,140px);line-height:.9;color:var(--red2)}
+.big span{font-size:.36em;display:block;color:var(--ink);margin-top:10px}
+.src{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:14px;margin-top:20px}
+.bar b{display:block;font-size:15px;margin-bottom:6px}
+.bar div{height:34px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar i{display:flex;align-items:center;height:100%;padding-left:10px;color:#fff;font-style:normal;font-weight:600;font-size:14px;white-space:nowrap}
+@media(max-width:820px){.prob .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* how */
+.how{background:var(--soft)}
+.how .step{border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px;counter-reset:s}
+.step{background:var(--card);border-radius:16px;padding:24px}
+.step svg{width:64px;height:64px;margin-bottom:14px}
+.step p{color:var(--mute);margin:0}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 34px;margin-top:30px}
+.feat div{border-top:3px solid var(--ink);padding-top:14px}
+.feat p{color:var(--mute);margin:0}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}}
+
+/* who */
+.who{background:var(--tint)}
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+.aud div{background:var(--card);border-radius:16px;padding:24px}
+.aud ul{margin:0;padding-left:20px}
+.aud li{margin-bottom:6px}
+@media(max-width:820px){.aud{grid-template-columns:minmax(0,1fr)}}
+
+/* pricing */
+.price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.plan{border:2px solid var(--red2);border-radius:20px;padding:clamp(22px,3vw,34px)}
+.amt{font-stretch:112%;font-weight:800;font-size:clamp(48px,7vw,72px);line-height:1;color:var(--red2)}
+.amt small{font-size:18px;font-weight:600;color:var(--mute);font-stretch:100%}
+.plan ul{padding-left:20px;margin:18px 0 22px}
+.plan li{margin-bottom:6px}
+.calc{background:var(--soft);border-radius:20px;padding:clamp(22px,3vw,34px)}
+.calc label{display:block;font-weight:600;margin:14px 0 6px}
+.calc input{width:100%;min-height:48px;font:16px Archivo,sans-serif;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.out div{background:var(--card);border-radius:14px;padding:16px}
+.out b{display:block;font-stretch:112%;font-size:clamp(24px,3vw,32px);color:var(--red2)}
+.out span{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:860px){.price .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{background:var(--soft)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
+.ch{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.ch li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ch b{color:var(--red2)}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px}
+form label{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
+form .full{grid-column:1/-1}
+form input,form select,form textarea{width:100%;min-height:48px;font:16px Archivo,sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+form textarea{min-height:110px;resize:vertical}
+form .btn{margin-top:18px}
+#done{grid-column:1/-1;display:none;margin-top:16px;background:var(--soft);border-radius:14px;padding:16px}
+#done pre{white-space:pre-wrap;font:14px/1.5 Archivo,sans-serif;background:var(--card);padding:12px;border-radius:10px;margin:10px 0}
+#done .ctas .btn{min-height:44px;margin:0}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.ch li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+footer{background:var(--bg);color:var(--mute);border-top:1px solid var(--line);padding:26px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#2f5fb3"/><rect x="7" y="9" width="16" height="12" rx="2" fill="#fff"/><path d="M19 6a7 7 0 0 1 5 5" stroke="#e3a43f" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      ClassTap <small>by VibeTech</small>
+    </a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn p" href="#contact">Book a demo</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <span class="tag">Now accepting pilot schools in Marikina City</span>
+      <h1>Attendance in a tap, not ten minutes.</h1>
+      <p class="lede">ClassTap is an affordable, portable RFID attendance system. Students tap their school ID on a plug-and-play reader, and teachers get accurate, secure records right away. No paper sheets, no roll call, no proxy signing.</p>
+      <div class="ctas">
+        <a class="btn p" href="#contact">Book a free demo</a>
+        <a class="btn s" href="#pricing">See pricing</a>
+      </div>
+      <div class="facts"><span><b>₱900</b> per school / month</span><span><b>Plug-and-play</b> RFID readers</span><span><b>CSV</b> reports &amp; backups</span></div>
+    </div>
+
+    <div class="app" aria-label="Interactive ClassTap demo">
+      <div class="side" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="main">
+        <div class="top">
+          <div><h3>Take attendance</h3><span>Computer Programming · BSCS 2A</span></div>
+          <span class="live">Session live</span>
+        </div>
+        <div class="reader">
+          <div class="cards" id="cards"><p>Tap a student ID on the reader:</p></div>
+          <div class="dev" id="dev">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <path class="wave" d="M86 22a30 30 0 0 1 14 14M80 30a18 18 0 0 1 10 9" stroke="#e3a43f" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="60" cy="108" rx="42" ry="7" fill="#000" opacity=".12"/>
+              <rect x="20" y="30" width="80" height="74" rx="14" fill="#2b2b2f"/>
+              <rect x="20" y="30" width="80" height="10" rx="5" fill="#3d3d43"/>
+              <rect x="32" y="46" width="56" height="36" rx="8" fill="#1b1b1e"/>
+              <path d="M50 64a10 10 0 0 1 10-10M45 64a15 15 0 0 1 15-15" stroke="#666" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <circle class="led" cx="60" cy="92" r="4.5" fill="#e3a43f"/>
+            </svg>
+            <span id="devmsg">Reader ready</span>
+          </div>
+        </div>
+        <div class="stat"><span><b id="np">0</b> present</span><span><b id="nu">8</b> unmarked</span><span>Time: <b id="tm">0.0</b> s</span></div>
+        <table class="roster"><tbody id="roster"></tbody></table>
+        <div class="demo-row">
+          <button id="all" type="button">Tap everyone</button>
+          <button id="reset" type="button">Reset</button>
+          <small>Demo with sample students</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band prob" id="problem">
+  <div class="wrap">
+    <div>
+      <div class="big">7–17<span>minutes lost to manual attendance, every class</span></div>
+      <p class="src">Source: Systematic Review of Automated Attendance Systems, 2024 (PMC/NIH)</p>
+    </div>
+    <div>
+      <h2>Paper attendance costs more than time</h2>
+      <p class="lede">Calling names and passing sign-in sheets eats into teaching. Paper records get lost, damaged or are hard to find later, and proxy signing lets absent students show up as present.</p>
+      <div class="bars" aria-label="Time spent on attendance per class">
+        <div class="bar"><b>Manual roll call and sign-in sheets</b><div><i style="width:100%;background:#8a8f99">up to 17 min</i></div></div>
+        <div class="bar"><b>Shortest manual case</b><div><i style="width:41%;background:#a9aeb7">7 min</i></div></div>
+        <div class="bar"><b>ClassTap: students tap in as they arrive</b><div><i style="width:6%;min-width:4px;background:var(--ok)"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>How ClassTap works</h2>
+    <p class="lede">One RFID reader per classroom, the school IDs students already wear, and a web dashboard for teachers and administrators.</p>
+    <div class="steps">
+      <div class="step">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="8" width="34" height="46" rx="5" fill="#2f5fb3"/><rect x="10" y="8" width="34" height="10" rx="5" fill="#24498c"/><circle cx="27" cy="30" r="7" fill="#fff"/><rect x="17" y="42" width="20" height="4" rx="2" fill="#fff"/><path d="M48 20a12 12 0 0 1 6 10M46 26a6 6 0 0 1 3 5" stroke="#e3a43f" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <h3>Students tap their ID</h3>
+        <p>Each student taps their RFID school ID on the reader at the door or the teacher's desk.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="40" rx="6" fill="#3b4250"/><rect x="12" y="18" width="40" height="6" rx="3" fill="#2ecc71"/><rect x="12" y="28" width="40" height="6" rx="3" fill="#2ecc71"/><rect x="12" y="38" width="28" height="6" rx="3" fill="#e3a43f"/><rect x="24" y="52" width="16" height="4" rx="2" fill="#3b4250"/></svg>
+        <h3>Recorded right away</h3>
+        <p>The roster updates live with each student's time in. Teachers can still mark someone manually or correct a record.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="40" height="52" rx="5" fill="#fff" stroke="#2f5fb3" stroke-width="3"/><rect x="20" y="36" width="6" height="14" fill="#2f5fb3"/><rect x="29" y="28" width="6" height="22" fill="#e3a43f"/><rect x="38" y="20" width="6" height="30" fill="#2f5fb3"/><rect x="20" y="14" width="18" height="4" rx="2" fill="#2f5fb3"/></svg>
+        <h3>Reports when you need them</h3>
+        <p>See attendance history by section and subject, export CSV reports, and keep backups in one central system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Everything attendance needs, nothing it doesn't</h2>
+    <div class="feat">
+      <div><h3>Fast RFID check-in</h3><p>A tap takes a moment, so class can start on time instead of with roll call.</p></div>
+      <div><h3>Secure identification</h3><p>Each ID card is linked to one student, which cuts down proxy attendance and falsified records.</p></div>
+      <div><h3>Real-time tracking</h3><p>Watch the roster fill in as students arrive and see who is still unmarked.</p></div>
+      <div><h3>Digital records &amp; history</h3><p>No more stacks of paper sheets. Search any section, subject or student in seconds.</p></div>
+      <div><h3>Reports &amp; CSV export</h3><p>Export attendance for grading, advisers or the registrar, and save or load backups.</p></div>
+      <div><h3>Affordable and portable</h3><p>Low-cost plug-and-play readers that move between rooms, built for local schools' budgets.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band who" id="benefits">
+  <div class="wrap">
+    <h2>Better for everyone in the classroom</h2>
+    <div class="aud">
+      <div><h3>Teachers</h3><ul><li>Take accurate attendance in a fraction of the time</li><li>Less stress and less repetitive admin work</li><li>Records you can trust when reporting</li></ul></div>
+      <div><h3>Students</h3><ul><li>More class time for actual learning</li><li>Their attendance is recorded correctly and protected from false records</li><li>Fair, consistent records for everyone</li></ul></div>
+      <div><h3>Administrators</h3><ul><li>Centralized, accessible attendance records</li><li>Less paperwork to store and retrieve</li><li>Better accuracy and student accountability</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band price" id="pricing">
+  <div class="wrap">
+    <div class="plan">
+      <h2>Simple school pricing</h2>
+      <div class="amt">₱900 <small>per school / month</small></div>
+      <ul>
+        <li>Covers up to 300 students, then ₱2 per student per month</li>
+        <li>Web dashboard for teachers and administrators</li>
+        <li>Live attendance, history, CSV reports and backups</li>
+        <li>Email, phone, Messenger and on-site technical support</li>
+      </ul>
+      <p><b>One-time hardware:</b> ₱550 per RFID reader and ₱100 per student RFID ID.</p>
+      <a class="btn p" href="#contact">Request a pilot</a>
+    </div>
+    <div class="calc">
+      <h3>Estimate your school's cost</h3>
+      <label for="cs">Number of students</label>
+      <input id="cs" type="number" min="1" step="1" value="450" inputmode="numeric">
+      <label for="cr">Classrooms that need a reader</label>
+      <input id="cr" type="number" min="1" step="1" value="12" inputmode="numeric">
+      <div class="out">
+        <div><b id="om">₱1,200</b><span>per month</span></div>
+        <div><b id="oh">₱51,600</b><span>one-time hardware</span></div>
+      </div>
+      <p class="note" id="on">Monthly: ₱900 base + 150 students over 300 × ₱2. Hardware: 12 readers × ₱550 + 450 IDs × ₱100. Already have RFID IDs? Leave out the ID cost.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>See ClassTap in your classroom</h2>
+      <p class="lede">We're starting with schools in Marikina City. Tell us about your school and we'll set up a demo or a pilot, on campus or online.</p>
+      <ul class="ch">
+        <li><b>Email</b><span>hello@classtap.example</span></li>
+        <li><b>Phone</b><span>0917 555 0123</span></li>
+        <li><b>Messenger</b><span>facebook.com/ClassTapPH</span></li>
+        <li><b>On-site</b><span>School visits and live demos in Marikina City</span></li>
+      </ul>
+      <p class="note">Sample contact details. Replace them with your team's real ones before sharing.</p>
+    </div>
+    <form id="f" novalidate>
+      <div><label for="fn">Your name</label><input id="fn" required autocomplete="name"></div>
+      <div><label for="fr">Role</label><select id="fr"><option>Teacher / educator</option><option>School administrator</option><option>IT staff</option><option>Other</option></select></div>
+      <div class="full"><label for="fs">School</label><input id="fs" required autocomplete="organization"></div>
+      <div><label for="fe">Email</label><input id="fe" type="email" required autocomplete="email"></div>
+      <div><label for="fk">Number of students</label><input id="fk" type="number" min="1" inputmode="numeric"></div>
+      <div class="full"><label for="fw">I'd like</label><select id="fw"><option>A live demo</option><option>A pilot at our school</option><option>A price quote</option><option>Something else</option></select></div>
+      <div class="full"><label for="fm">Message (optional)</label><textarea id="fm"></textarea></div>
+      <div class="full"><button class="btn p" type="submit">Prepare my request</button></div>
+      <div id="done" role="status">
+        <b>Your request is ready, but it hasn't been sent yet.</b> Copy it or open it in your email app and send it to us.
+        <pre id="msg"></pre>
+        <div class="ctas"><button class="btn p" type="button" id="cp">Copy request</button><a class="btn s" id="ml" href="#">Open in email</a></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span><b>ClassTap</b> by VibeTech · Students of STI College Marikina</span><span>Faster, accurate and secure student attendance</span></div>
+</footer>
+
+<script>
+{
+  const names=["Juan Dela Cruz","Maria Santos","Pedro Reyes","Alyssa Garcia","Miguel Flores","Sofia Mendoza","Gabriel Ramos","Isabel Torres"];
+  const $=id=>document.getElementById(id);
+  let st={}, t0=null, tick=null;
+  const fmtT=d=>d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"});
+  function draw(){
+    $("cards").innerHTML='<p>Tap a student ID on the reader:</p>'+names.map((n,i)=>`<button class="idc" type="button" data-i="${i}" ${st[i]?"disabled":""} aria-label="Tap ${n}'s ID"><span class="ph"></span>${n.split(" ")[0]}</button>`).join("");
+    $("roster").innerHTML=names.map((n,i)=>`<tr id="r${i}"><td>${n}</td><td>${st[i]?'<span class="pill ok">Present</span>':'<span class="pill">Unmarked</span>'}</td><td>${st[i]?fmtT(st[i])+" · RFID":"—"}</td></tr>`).join("");
+    const p=Object.keys(st).length;
+    $("np").textContent=p;$("nu").textContent=names.length-p;
+  }
+  function tap(i){
+    if(st[i])return;
+    if(!t0){t0=performance.now();tick=setInterval(()=>{$("tm").textContent=((performance.now()-t0)/1000).toFixed(1)},100)}
+    st[i]=new Date();
+    const d=$("dev");d.classList.add("hit");$("devmsg").textContent=names[i].split(" ")[0]+" marked present";
+    setTimeout(()=>d.classList.remove("hit"),450);
+    draw();$("r"+i).classList.add("flash");
+    if(Object.keys(st).length===names.length){clearInterval(tick);$("tm").textContent=((performance.now()-t0)/1000).toFixed(1);$("devmsg").textContent="Everyone's in"}
+  }
+  $("cards").addEventListener("click",e=>{const b=e.target.closest(".idc");if(b)tap(+b.dataset.i)});
+  $("all").addEventListener("click",()=>{let k=0;names.forEach((n,i)=>{if(!st[i])setTimeout(()=>tap(i),k++*350)})});
+  $("reset").addEventListener("click",()=>{st={};t0=null;clearInterval(tick);$("tm").textContent="0.0";$("devmsg").textContent="Reader ready";draw()});
+  draw();
+
+  const peso=n=>"₱"+Math.round(n).toLocaleString("en-PH");
+  function calc(){
+    const s=Math.max(0,Math.floor(+$("cs").value||0)), r=Math.max(0,Math.floor(+$("cr").value||0));
+    const over=Math.max(0,s-300);
+    $("om").textContent=peso(900+over*2);
+    $("oh").textContent=peso(r*550+s*100);
+    $("on").textContent=`Monthly: ₱900 base${over?` + ${over.toLocaleString()} students over 300 × ₱2`:""}. Hardware: ${r} reader${r===1?"":"s"} × ₱550 + ${s.toLocaleString()} IDs × ₱100. Already have RFID IDs? Leave out the ID cost.`;
+  }
+  $("cs").addEventListener("input",calc);$("cr").addEventListener("input",calc);calc();
+
+  const TO="hello@classtap.example";
+  $("f").addEventListener("submit",e=>{
+    e.preventDefault();
+    const need=["fn","fs","fe"].filter(id=>!$(id).value.trim()||!$(id).checkValidity());
+    if(need.length){$(need[0]).focus();$(need[0]).reportValidity();return}
+    const body=`Hello ClassTap team,\n\nI'd like ${$("fw").value.toLowerCase()}.\n\nName: ${$("fn").value.trim()}\nRole: ${$("fr").value}\nSchool: ${$("fs").value.trim()}\nEmail: ${$("fe").value.trim()}\nStudents: ${$("fk").value||"not given"}\n\n${$("fm").value.trim()}`.trim();
+    $("msg").textContent=body;
+    $("ml").href="mailto:"+TO+"?subject="+encodeURIComponent("ClassTap request: "+$("fs").value.trim())+"&body="+encodeURIComponent(body);
+    $("done").style.display="block";$("done").scrollIntoView({block:"nearest"});
+  });
+  $("cp").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText("To: "+TO+"\n\n"+$("msg").textContent);$("cp").textContent="Copied"}catch(err){$("cp").textContent="Copy failed: select the text above"}
+  });
+}
+</script>
+</body>
+</html>
